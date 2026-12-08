@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEADPLUG | Maloy Trappa</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #050507;
+    color: #ffffff;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    padding: 20px 16px 26px;
+  }
+
+  #bg-ascii {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 54px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: min(1.38vw, 2.08vh);
+    line-height: 1.05;
+    letter-spacing: 0.08em;
+    user-select: none;
+    white-space: pre;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .top-brand {
+    position: relative;
+    z-index: 3;
+    font-size: clamp(2.1rem, 4.6vw, 3.2rem);
+    font-weight: 900;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #ffffff, #ff4d6d, #ff0a37, #ffffff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 3.5s linear infinite;
+    text-shadow: 0 0 28px rgba(255, 15, 55, 0.65);
+    user-select: none;
+  }
+
+  @keyframes shine {
+    to { background-position: 200% center; }
+  }
+
+  .card {
+    position: relative;
+    z-index: 3;
+    width: 92%;
+    max-width: 400px;
+    background: rgba(12, 10, 16, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 45, 85, 0.35);
+    border-radius: 22px;
+    padding: 14px 22px 20px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(255, 25, 65, 0.22);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95), 0 0 40px rgba(255, 25, 65, 0.35);
+  }
+
+  .capsule-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+    min-height: 95px;
+  }
+
+  #capsule-canvas {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 9px;
+    line-height: 0.95;
+    letter-spacing: 0.05em;
+    white-space: pre;
+    user-select: none;
+    display: inline-block;
+  }
+
+  .links {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    padding: 13px 14px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: all 0.25s ease;
+  }
+
+  .btn svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  .btn-sc:hover {
+    background: rgba(255, 85, 0, 0.2);
+    border-color: #ff5500;
+    color: #ff7733;
+    box-shadow: 0 0 22px rgba(255, 85, 0, 0.4);
+    transform: scale(1.03);
+  }
+
+  .btn-ig:hover {
+    background: rgba(225, 48, 108, 0.2);
+    border-color: #e1306c;
+    color: #ff6ba0;
+    box-shadow: 0 0 22px rgba(225, 48, 108, 0.4);
+    transform: scale(1.03);
+  }
+</style>
+</head>
+<body>
+
+  <h1 class="top-brand">DEADPLUG</h1>
+  <pre id="bg-ascii"></pre>
+
+  <div class="card">
+    <div class="capsule-box">
+      <pre id="capsule-canvas"></pre>
+    </div>
+
+    <div class="links">
+      <a class="btn btn-sc" href="https://soundcloud.com/maloy-trappa?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M11.56 8.87V17h8.76c1.85-.13 3.32-1.66 3.32-3.54 0-1.96-1.59-3.55-3.55-3.55-.47 0-.91.09-1.32.26-.42-2.46-2.55-4.33-5.13-4.33-.76 0-1.48.16-2.08.45v2.58zm-2.19 1.07v7.06h1.26V9.25c-.45.18-.87.41-1.26.69zm-2.18 1.88v5.18h1.25v-5.76c-.45.14-.87.34-1.25.58zm-2.19 1.18v4h1.25v-4.22c-.44.03-.86.1-1.25.22zm-2.19.81v3.19h1.25v-3.17c-.43-.03-.85-.04-1.25-.02zM.62 14.54v2.46h1.25v-2.43c-.44-.04-.86-.04-1.25-.03z"/></svg>
+        SoundCloud
+      </a>
+
+      <a class="btn btn-ig" href="https://instagram.com" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85 0 3.2-.01 3.58-.07 4.85-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07-3.2 0-3.58-.01-4.85-.07-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85 0-3.2.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zm0-2.16C8.74 0 8.33.01 7.05.07 2.7.27.27 2.7.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+        Instagram
+      </a>
+    </div>
+  </div>
+
+<script>
+const bgEl = document.getElementById('bg-ascii');
+const W = 96, H = 38;
+
+const ART = [
+  "                    ..--0000111222222221110000--..                                  ",
+  "                 .00112233333333333333333333221100.                                 ",
+  "               .01233222222222222222222222222233210.                                ",
+  "              .1232221111..--aabMMMMMMbaa--..111122321.                             ",
+  "             .1322111.abMMMMMMMMMMMMMMMMMMMMba.1112231.                             ",
+  "            .132211.aMMMMMMMMMMMMMMMMMMMMMMMMMMa.112231.                            ",
+  "            132211.bMMMMMMMMMMMMMMMMMMMMMMMMMMMMb.112231                            ",
+  "           .32211.bMMMMMVVVVMMMMMMMMMMMMVVVVMMMMMb.11223.                           ",
+  "           13211.bMMMMVVEEEEEEVMMMMMMVEEEEEEVVMMMMb.11231              .======.     ",
+  "           13211.MMMMMVEEEEEEEEVMMMMVEEEEEEEEVMMMMM.11231              |IBBBBI|     ",
+  "           13211.MMMMMVEEEEEEEEVMMMMVEEEEEEEEVMMMMM.11231              |IBBBBI|     ",
+  "           .3211.bMMMMVVEEEEEEVMMMMMMVEEEEEEVVMMMMb.1123.              |IBBBBI|     ",
+  "            13211.bMMMMMVVVVMMMMMVVMMMMMVVVVMMMMMb.11231               |IBBBBI|     ",
+  "            .32211.bMMMMMMMMMMMMVVVVMMMMMMMMMMMMb.11223.               |IBBBBI|     ",
+  "             132211.aMMMMMMMMMMVVVVVVMMMMMMMMMMa.112231                |IBBBBI|     ",
+  "             .132211.aMMMMMMMMVVVVVVVVMMMMMMMMa.112231.       .--.     |IBBBBI|     ",
+  "              .132211.bMMMMMMVVVVVVVVVVMMMMMMb.112231.       (fFFf)    |IBBBBI|     ",
+  "             .01322211.bMMMMMVVVVVVVVVVMMMMMb.11222310.       \\\\//    /IBBBBBBI\\    ",
+  "           .00123322211.aMMMMVVVVVVVVVVMMMMa.11222332100.      \\\\    /IIBBBBBBI\\   ",
+  "         .00123222222211.aMMMMVVVVVVVVMMMMa.11222222232100.     \\\\  /IIBBBBBBBBI\\  ",
+  "        .0123221111111111..bMMMVVVVVVMMMb..1111111111223210.     \\\\/IIBBBBBBBBBBI\\ ",
+  "       .12322111/3322211111..aaabbbbaaa..1111122233\\11122321.  .gGG|IIBBBBBBBBBBI|",
+  "      .1322111/3322222221111111111111111111222222233\\1112231. (gGGG|WWWWWWWWWWWW|",
+  "      1322111/32221111112223333333333332221111112223\\1112231  'gGG|wWwoWWWWWwoWW|",
+  "      132211/3221111111233222222222222223321111111223\\112231      |wwwwWoWWWWwww|",
+  "      .32211\\3221111112322111111111111112232111111223/11223. .gGG.|wwwwwwwwwWoWw|",
+  "       132211\\32211111232111111111111111123211111223/112231 (gGGGG\\wwwwwwwwwwwww/",
+  "       .132211\\332211123211111111111111112321112233/112231.  'gGG' \\wwwwwwwwwww/ ",
+  "        .0132211\\gGGg123211111111111111112321gGGg/1122310.          '========='  ",
+  "          .012321gGGGGg22111111111111111122gGGGGg123210.                            ",
+  "           .01222'gGGg'22111111111111111122'gGGg'22210.                             ",
+  "            .0122222222211111111111111111122222222210.                              ",
+  "             .00112222211111111111111111111222221100.                               ",
+  "               ..--0011111111111111111111111100--..                                 ",
+];
+
+const STYLES = {
+  "0": [".", "#454554"], "1": [":", "#5e5e73"], "2": ["#", "#7c7c96"], "3": ["@", "#a3a3c2"],
+  "a": [":", "#b8b8c7"], "b": ["#", "#e2e2ed"], "M": ["@", "#ffffff"],
+  "V": [" ", "#0a0a0c"], "E": ["#", "#f5f7ff"],
+  "g": ["#", "#525263"], "G": ["@", "#85859e"],
+  "|": ["|", "#7ef9ff"], "/": ["/", "#7ef9ff"], "\\": ["\\", "#7ef9ff"], "=": ["=", "#7ef9ff"],
+  "(": ["(", "#7ef9ff"], ")": [")", "#7ef9ff"], "'": ["'", "#7ef9ff"],
+  ".": [".", "#454554"], "-": ["-", "#454554"],
+  "I": ["!", "#e0ffff"], "B": [":", "#2cb5e8"],
+  "w": ["~", "#149448"], "W": ["=", "#32e875"], "o": ["o", "#b8ffd4"],
+  "F": ["#", "#ffdc50"], "f": ["*", "#ff4b14"]
+};
+
+let mouseX = 0, mouseY = 0;
+window.addEventListener('mousemove', e => {
+  mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+  mouseY = (e.clientY / window.innerHeight) * 2 - 1;
+});
+
+const drops = Array.from({length: 55}, () => ({
+  x: Math.floor(Math.random() * W),
+  y: Math.random() * -H,
+  speed: 0.35 + Math.random() * 0.65,
+  tail: 4 + Math.floor(Math.random() * 5)
+}));
+const drips = Array.from({length: W}, (_, x) => 1.5 + 2.6 * Math.abs(Math.sin(x * 0.22) * Math.cos(x * 0.09)));
+let smoke = [];
+let frame = 0;
+
+const capEl = document.getElementById('capsule-canvas');
+const CW = 24, CH = 11;
+const CAPSULE_RED = ["#5c0512", "#8f0b1f", "#c4122d", "#f21d3d", "#ff526c", "#ff99a8"];
+const CAPSULE_WHITE = ["#686878", "#9494a6", "#c2c2d1", "#e4e4ed", "#f5f5fa", "#ffffff"];
+const CAPSULE_MESH = [];
+
+(function buildCapsule() {
