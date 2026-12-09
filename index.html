@@ -1,0 +1,42 @@
+.capsule {
+  width: 190px;
+  height: 65px;
+  border-radius: 50px;
+  transform: rotate(-25deg);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    #51000f,
+    #e51b42 48%,
+    #eee 49%,
+    #fff 100%
+  );
+  box-shadow:
+    0 0 15px #ff174d,
+    0 0 35px rgba(255,0,70,.6);
+  animation: float 3s ease-in-out infinite;
+}
+
+.capsule::after {
+  content: "";
+  position: absolute;
+  left: 49%;
+  top: 0;
+  height: 100%;
+  width: 2px;
+  background: rgba(0,0,0,.4);
+}
+
+.capsule::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50px;
+  border-top: 2px solid rgba(255,255,255,.5);
+}
+
+@keyframes float {
+  0%,100% { transform: rotate(-25deg) translateY(0); }
+  50% { transform: rotate(-20deg) translateY(-9px); }
+}
